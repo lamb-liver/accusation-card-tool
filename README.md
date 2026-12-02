@@ -4,9 +4,9 @@
 
 正式站：<https://accusation-card-tool.pages.dev/>
 
-作者：羊肝（<https://lambliver.dev>）
+作者為[羊肝](https://lambliver.dev/)。另有 [English README](README.en.md)。
 
-目前收錄 **213 張卡、9 個教團**，最新系列為「疫與飛升」。
+目前收錄的卡牌與教團見 [卡牌目錄](public/cards.json)。
 
 > 本工具為玩家社群輔助用途，卡牌圖像與遊戲內容版權屬原權利人所有。
 
@@ -24,11 +24,11 @@
 
 ### 進階能力
 
-- **卡牌目錄**：單一 `public/cards.json`（目前 213 張，約 72 KB／gzip 約 9 KB）；瀏覽器與 Workbox 快取重複請求
-- **篩選效能**：213 張卡直接同步篩選；查卡列表以分頁控制渲染量
+- **卡牌目錄**：單一 `public/cards.json`；瀏覽器與 Workbox 快取重複請求
+- **篩選效能**：直接同步篩選卡牌；查卡列表以分頁控制渲染量
 - **組牌卡池**：單一卡池 scroll 容器，避免整頁與卡池雙層搶捲動
 - **圖片**：AVIF / WebP 響應式 `srcset`（160 / 320 / 640）；首屏 LCP 卡圖 HTML preload
-- **PWA**：Workbox 快取靜態資源、卡牌 JSON 與圖片；`autoUpdate` Service Worker
+- **PWA**：Workbox 預快取頁面、程式與版本化的卡牌 JSON，卡圖在使用時快取；`autoUpdate` Service Worker
 
 ## 技術棧
 
@@ -40,7 +40,7 @@
 
 ## 環境需求
 
-- **Node.js** 20+（建議 LTS）
+- **Node.js** 24（CI 使用的版本）
 - **npm** 10+
 
 ## 快速開始
@@ -49,7 +49,7 @@
 git clone https://github.com/lamb-liver/accusation-card-tool.git
 cd accusation-card-tool
 
-npm install
+npm ci
 npm run dev          # http://localhost:5173
 ```
 
@@ -77,6 +77,7 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run validate:browser` | 啟動或使用既有本機站台，跑組牌版面，以及 6 個主要 mode × 4 個 viewport 的溢位、控制項、圖片與站內連結 smoke test |
 | `npm run lint` | ESLint |
 | `npm run check:assets` | 檢查目前引用鏈需要的 `public/` 資產是否齊全 |
+| `npm run check:qa-sheets` | 檢查 Google Sheets 分頁是否涵蓋卡牌目錄的教團，PR 驗證也會執行 |
 | `npm run check:content` | 阻擋 template、debug 與解析失敗字串進入 production 資料 |
 | `npm run check:generated` | 檢查 generated 檔是否與來源資料同步 |
 | `npm run check:lockfile` | 檢查 `package-lock.json` 是否與 `package.json` 對齊 |
@@ -90,6 +91,7 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run test:deck` | 牌組領域模組測試 |
 | `npm run test:utils` | 路由、篩選、卡片 metadata、分享牆 API client 等純工具測試 |
 | `npm run test:deck-layout` | 組牌模式 viewport／scroll 容器 Playwright 斷言（需先啟動 dev 或 preview server） |
+| `npm run test:pwa-offline` | 對正式建置預覽執行首訪和快取量測，再驗證斷線查卡與組牌 |
 | `npm run test:site-smoke` | 全站主要 mode 的 Playwright smoke test（需先啟動 dev 或 preview server） |
 | `npm run audit:deck-layout` | 組牌版面詳細 dump（除錯用） |
 | `npm run optimize:images` | 由 master WebP 產生 `-w160` / `-w320` / `-w640` 的 WebP、AVIF |
@@ -98,6 +100,12 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run check:pwa-sw` | 檢查 `dist/sw.js` 是否存在 |
 | `npm run cf:dev` | 建置並啟動 Cloudflare Pages Functions + 本機 D1 |
 | `npm run d1:migrations:apply:local` | 套用 D1 migrations 至本機資料庫 |
+
+## 離線驗證
+
+在第一個終端機執行 `npm run build:ci`，再以 `npm run preview` 開啟建置結果。另開終端機執行 `BASE_URL=http://127.0.0.1:4173/ npm run test:pwa-offline`。腳本會等待 Service Worker 安裝，模擬斷線重載，再查卡並將一張卡加入牌組。
+
+卡牌目錄隨 Service Worker 版本更新。分享圖和搜尋引擎驗證檔維持線上供應。已載入的卡圖會進入瀏覽器快取。
 
 ## 字體
 
@@ -191,7 +199,7 @@ accusation-card-tool/
    > `validate:repo` 的 `check:display-glyphs` 會擋下缺字。
 
 4. **常見問題**  
-   執行 `npm run sync:qa` 從 Google Sheets 更新；分頁清單在 `scripts/lib/qa-sheets.mjs`，新增教團時需一併加入。`src/data/qaData.js` 是 generated output，不應手動編輯。若輸出格式有問題，修正 `scripts/sync-qa.mjs`／`scripts/lib/qa-module.mjs`，並以 `npm run check:content` 確認 production 資料沒有洩漏 template 或 parser 訊息
+   執行 `npm run sync:qa` 從 Google Sheets 更新；分頁清單在 `scripts/lib/qa-sheets.mjs`，新增教團時需一併加入。`src/data/qaData.js` 是 generated output，不應手動編輯。若輸出格式有問題，修正 `scripts/sync-qa.mjs`／`scripts/lib/qa-module.mjs`，並執行 `npm run check:qa-sheets` 與 `npm run check:content`。週排程只在有變更且通過內容流失防護與 repo 驗證時更新 `main`。
 
 ## 授權與免責
 

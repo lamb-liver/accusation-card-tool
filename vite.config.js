@@ -43,9 +43,10 @@ function createPwaPlugins(viteMode) {
   return VitePWA({
   registerType: 'autoUpdate',
   includeAssets: [
+    // Version the card catalog with the service worker so first-install offline lookup works.
+    'cards.json',
     'favicon-32.png',
     'favicon-48.png',
-    'og-share.jpg',
     'icons/apple-touch-icon.png',
     'icons/icon-192.png',
     'icons/icon-512.png',
@@ -86,6 +87,8 @@ function createPwaPlugins(viteMode) {
   workbox: {
     mode: viteMode === 'production' ? 'production' : 'development',
     globPatterns: ['**/*.{js,css,html,ico,svg,wasm}'],
+    // Search verification and social crawler images are served online only.
+    globIgnores: ['**/node_modules/**/*', 'google*.html'],
     navigateFallback: 'index.html',
     // 本站為 hash 路由，真實導航一律指向 '/'，因此任何帶副檔名的路徑都是靜態檔
     // （規則書 PDF、sitemap.xml、日後的字型/壓縮檔…），一律排除於 SPA fallback，
@@ -112,18 +115,6 @@ function createPwaPlugins(viteMode) {
           expiration: {
             maxEntries: 64,
             maxAgeSeconds: 60 * 60 * 24 * 365,
-          },
-          cacheableResponse: { statuses: [0, 200] },
-        },
-      },
-      {
-        urlPattern: ({ url }) => url.pathname === '/cards.json',
-        handler: 'StaleWhileRevalidate',
-        options: {
-          cacheName: 'accusation-card-data',
-          expiration: {
-            maxEntries: 1,
-            maxAgeSeconds: 60 * 60 * 24,
           },
           cacheableResponse: { statuses: [0, 200] },
         },

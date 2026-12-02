@@ -30,6 +30,7 @@
     "test:search": "node scripts/test-search.mjs",
     "test:deck": "node scripts/test-deck.mjs",
     "test:deck-layout": "node scripts/test-deck-layout.mjs",
+    "test:pwa-offline": "node scripts/test-pwa-offline.mjs",
     "test:site-smoke": "node scripts/test-site-smoke.mjs",
     "test:clock": "node scripts/test-clock.mjs",
     "test:utils": "node scripts/test-utils.mjs",
