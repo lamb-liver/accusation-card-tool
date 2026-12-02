@@ -4,7 +4,7 @@
 
 正式站：<https://accusation-card-tool.pages.dev/>
 
-作者：羊肝（<https://lambliver.dev>）
+作者為[羊肝](https://lambliver.dev/)。另有 [English README](README.en.md)。
 
 目前收錄 **213 張卡、9 個教團**，最新系列為「疫與飛升」。
 
@@ -40,7 +40,7 @@
 
 ## 環境需求
 
-- **Node.js** 20+（建議 LTS）
+- **Node.js** 24（CI 使用的版本）
 - **npm** 10+
 
 ## 快速開始
@@ -49,7 +49,7 @@
 git clone https://github.com/lamb-liver/accusation-card-tool.git
 cd accusation-card-tool
 
-npm install
+npm ci
 npm run dev          # http://localhost:5173
 ```
 
@@ -77,6 +77,7 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run validate:browser` | 啟動或使用既有本機站台，跑組牌版面，以及 6 個主要 mode × 4 個 viewport 的溢位、控制項、圖片與站內連結 smoke test |
 | `npm run lint` | ESLint |
 | `npm run check:assets` | 檢查目前引用鏈需要的 `public/` 資產是否齊全 |
+| `npm run check:qa-sheets` | 檢查 Google Sheets 分頁是否涵蓋卡牌目錄的教團，PR 驗證也會執行 |
 | `npm run check:content` | 阻擋 template、debug 與解析失敗字串進入 production 資料 |
 | `npm run check:generated` | 檢查 generated 檔是否與來源資料同步 |
 | `npm run check:lockfile` | 檢查 `package-lock.json` 是否與 `package.json` 對齊 |
@@ -191,7 +192,7 @@ accusation-card-tool/
    > `validate:repo` 的 `check:display-glyphs` 會擋下缺字。
 
 4. **常見問題**  
-   執行 `npm run sync:qa` 從 Google Sheets 更新；分頁清單在 `scripts/lib/qa-sheets.mjs`，新增教團時需一併加入。`src/data/qaData.js` 是 generated output，不應手動編輯。若輸出格式有問題，修正 `scripts/sync-qa.mjs`／`scripts/lib/qa-module.mjs`，並以 `npm run check:content` 確認 production 資料沒有洩漏 template 或 parser 訊息
+   執行 `npm run sync:qa` 從 Google Sheets 更新；分頁清單在 `scripts/lib/qa-sheets.mjs`，新增教團時需一併加入。`src/data/qaData.js` 是 generated output，不應手動編輯。若輸出格式有問題，修正 `scripts/sync-qa.mjs`／`scripts/lib/qa-module.mjs`，並執行 `npm run check:qa-sheets` 與 `npm run check:content`。週排程只在有變更且通過內容流失防護與 repo 驗證時更新 `main`。
 
 ## 授權與免責
 

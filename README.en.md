@@ -2,6 +2,10 @@
 
 An unofficial **card search, filter, and deck-building** web app (PWA) for the *Accusation* living card game. Works in the browser and can be installed for offline card lookup and deck editing.
 
+[Traditional Chinese README](README.md) · [Live site](https://accusation-card-tool.pages.dev/)
+
+The catalog contains 213 cards across nine factions. The latest set in the catalog is 疫與飛升.
+
 > Community fan tool only. Card art and game text remain the property of their respective rights holders.
 
 ## Features
@@ -18,8 +22,8 @@ An unofficial **card search, filter, and deck-building** web app (PWA) for the *
 
 ### Technical highlights
 
-- **Card catalog**: one `public/cards.json` file (currently ~51 KB / ~7 KB gzip); browser and Workbox caching handle repeat requests
-- **Filtering**: direct synchronous filtering over 156 cards; pagination limits gallery render size
+- **Card catalog**: one `public/cards.json` file (currently ~72 KB / ~9 KB gzip); browser and Workbox caching handle repeat requests
+- **Filtering**: direct synchronous filtering over 213 cards; pagination limits gallery render size
 - **Deck pool**: single scroll container for the card pool, avoiding nested page/pool scroll conflicts
 - **Images**: responsive AVIF / WebP `srcset` (160 / 320 / 640); HTML preload for the LCP hero card image
 - **PWA**: Workbox caches static assets, card JSON, and images; `autoUpdate` service worker
@@ -34,16 +38,16 @@ An unofficial **card search, filter, and deck-building** web app (PWA) for the *
 
 ## Requirements
 
-- **Node.js** 20+ (LTS recommended)
+- **Node.js** 24 (matches CI)
 - **npm** 10+
 
 ## Quick start
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/lamb-liver/accusation-card-tool.git
 cd accusation-card-tool
 
-npm install
+npm ci
 npm run dev          # http://localhost:5173
 ```
 
@@ -156,7 +160,7 @@ Run `npm run d1:migrations:apply:remote` after the first deployment or a schema 
    Edit `src/rules/` → `npm run test:rule-engine`
 
 4. **FAQ copy**  
-   Run `npm run sync:qa` to update from Google Sheets. The sheet list lives in `scripts/lib/qa-sheets.mjs` and must be updated when a faction is added; `validate:repo` checks this in PR CI. `src/data/qaData.js` is generated output and should not be edited directly; fix `scripts/sync-qa.mjs` or `scripts/lib/qa-module.mjs` when output formatting is wrong.
+   Run `npm run sync:qa` to update from Google Sheets. The sheet list lives in `scripts/lib/qa-sheets.mjs` and must be updated when a faction is added; `validate:repo` checks this in PR CI. `src/data/qaData.js` is generated output and should not be edited directly; fix `scripts/sync-qa.mjs` or `scripts/lib/qa-module.mjs` when output formatting is wrong. Run `npm run check:qa-sheets` and `npm run check:content`. The weekly workflow updates `main` only when content changes and both the content-loss guard and repository validation pass.
 
 ## License & disclaimer
 
