@@ -101,6 +101,12 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run cf:dev` | 建置並啟動 Cloudflare Pages Functions + 本機 D1 |
 | `npm run d1:migrations:apply:local` | 套用 D1 migrations 至本機資料庫 |
 
+## 離線驗證
+
+在第一個終端機執行 `npm run build:ci`，再以 `npm run preview` 開啟建置結果。另開終端機執行 `BASE_URL=http://127.0.0.1:4173/ npm run test:pwa-offline`。腳本會等待 Service Worker 安裝，模擬斷線重載，再查卡並將一張卡加入牌組。
+
+卡牌目錄隨 Service Worker 版本更新。分享圖和搜尋引擎驗證檔維持線上供應。已載入的卡圖會進入瀏覽器快取。
+
 ## 字體
 
 全站只用三種字體角色：

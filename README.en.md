@@ -91,6 +91,12 @@ npm run cf:dev       # build, then start the complete app with Wrangler
 | `npm run cf:dev` | Build and start Cloudflare Pages Functions with local D1 |
 | `npm run d1:migrations:apply:local` | Apply D1 migrations to the local database |
 
+## Offline verification
+
+Run `npm run build:ci` and `npm run preview`. In another terminal, run `BASE_URL=http://127.0.0.1:4173/ npm run test:pwa-offline`. After the service worker installs, the check reloads offline, searches for a card, and adds it to a deck.
+
+The card catalog updates with the service worker. Social preview and search verification assets are served online. Card art is cached as it loads.
+
 ## Project layout
 
 ```
