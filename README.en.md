@@ -4,7 +4,7 @@ An unofficial **card search, filter, and deck-building** web app (PWA) for the *
 
 [Traditional Chinese README](README.md) · [Live site](https://accusation-card-tool.pages.dev/)
 
-The catalog contains 213 cards across nine factions. The latest set in the catalog is 疫與飛升.
+See the [card catalog](public/cards.json) for the current cards and factions.
 
 > Community fan tool only. Card art and game text remain the property of their respective rights holders.
 
@@ -23,10 +23,10 @@ The catalog contains 213 cards across nine factions. The latest set in the catal
 ### Technical highlights
 
 - **Card catalog**: one `public/cards.json` file (currently ~72 KB / ~9 KB gzip); browser and Workbox caching handle repeat requests
-- **Filtering**: direct synchronous filtering over 213 cards; pagination limits gallery render size
+- **Filtering**: direct synchronous filtering; pagination limits gallery render size
 - **Deck pool**: single scroll container for the card pool, avoiding nested page/pool scroll conflicts
 - **Images**: responsive AVIF / WebP `srcset` (160 / 320 / 640); HTML preload for the LCP hero card image
-- **PWA**: Workbox caches static assets, card JSON, and images; `autoUpdate` service worker
+- **PWA**: Workbox precaches the app and versioned card data, and caches card images as they are loaded; `autoUpdate` service worker
 
 ## Stack
 

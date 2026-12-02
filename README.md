@@ -6,7 +6,7 @@
 
 作者為[羊肝](https://lambliver.dev/)。另有 [English README](README.en.md)。
 
-目前收錄 **213 張卡、9 個教團**，最新系列為「疫與飛升」。
+目前收錄的卡牌與教團見 [卡牌目錄](public/cards.json)。
 
 > 本工具為玩家社群輔助用途，卡牌圖像與遊戲內容版權屬原權利人所有。
 
@@ -24,11 +24,11 @@
 
 ### 進階能力
 
-- **卡牌目錄**：單一 `public/cards.json`（目前 213 張，約 72 KB／gzip 約 9 KB）；瀏覽器與 Workbox 快取重複請求
-- **篩選效能**：213 張卡直接同步篩選；查卡列表以分頁控制渲染量
+- **卡牌目錄**：單一 `public/cards.json`；瀏覽器與 Workbox 快取重複請求
+- **篩選效能**：直接同步篩選卡牌；查卡列表以分頁控制渲染量
 - **組牌卡池**：單一卡池 scroll 容器，避免整頁與卡池雙層搶捲動
 - **圖片**：AVIF / WebP 響應式 `srcset`（160 / 320 / 640）；首屏 LCP 卡圖 HTML preload
-- **PWA**：Workbox 快取靜態資源、卡牌 JSON 與圖片；`autoUpdate` Service Worker
+- **PWA**：Workbox 預快取頁面、程式與版本化的卡牌 JSON，卡圖在使用時快取；`autoUpdate` Service Worker
 
 ## 技術棧
 
@@ -91,6 +91,7 @@ npm run cf:dev       # 建置後以 Wrangler 啟動完整站點
 | `npm run test:deck` | 牌組領域模組測試 |
 | `npm run test:utils` | 路由、篩選、卡片 metadata、分享牆 API client 等純工具測試 |
 | `npm run test:deck-layout` | 組牌模式 viewport／scroll 容器 Playwright 斷言（需先啟動 dev 或 preview server） |
+| `npm run test:pwa-offline` | 對正式建置預覽執行首訪和快取量測，再驗證斷線查卡與組牌 |
 | `npm run test:site-smoke` | 全站主要 mode 的 Playwright smoke test（需先啟動 dev 或 preview server） |
 | `npm run audit:deck-layout` | 組牌版面詳細 dump（除錯用） |
 | `npm run optimize:images` | 由 master WebP 產生 `-w160` / `-w320` / `-w640` 的 WebP、AVIF |
